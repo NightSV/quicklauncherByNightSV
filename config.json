@@ -1,0 +1,129 @@
+{
+  "apps": [
+    {
+      "id": "a7f6f0307825",
+      "name": "Spotify",
+      "path": "C:\\Users\\Ryan Gosling\\AppData\\Roaming\\Spotify\\Spotify.exe",
+      "args": "",
+      "working_dir": "C:\\Users\\Ryan Gosling\\AppData\\Roaming\\Spotify",
+      "color": "#1DB954",
+      "process_name": "Spotify.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "20727ffc5a6c",
+      "name": "Discord",
+      "path": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Discord\\Update.exe",
+      "args": "--processStart Discord.exe",
+      "working_dir": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Discord",
+      "color": "#5865F2",
+      "process_name": "Discord.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "2db05defe0ff",
+      "name": "Telegram",
+      "path": "C:\\Users\\Ryan Gosling\\AppData\\Roaming\\Telegram Desktop\\Telegram.exe",
+      "args": "",
+      "working_dir": "C:\\Users\\Ryan Gosling\\AppData\\Roaming\\Telegram Desktop",
+      "color": "#2AABEE",
+      "process_name": "Telegram.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "86008fbd54fc",
+      "name": "Firefox",
+      "path": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+      "args": "",
+      "working_dir": "C:\\Program Files\\Mozilla Firefox",
+      "color": "#FF7139",
+      "process_name": "firefox.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "e0f1a0809768",
+      "name": "VS Code",
+      "path": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "args": "",
+      "working_dir": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Programs\\Microsoft VS Code",
+      "color": "#007ACC",
+      "process_name": "Code.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "ad433d3c3e65",
+      "name": "Obsidian",
+      "path": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Programs\\Obsidian\\Obsidian.exe",
+      "args": "",
+      "working_dir": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Programs\\Obsidian",
+      "color": "#7C3AED",
+      "process_name": "Obsidian.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "3ee57e92f6a7",
+      "name": "Яндекс Музыка",
+      "path": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Programs\\YandexMusic\\Яндекс Музыка.exe",
+      "args": "",
+      "working_dir": "C:\\Users\\Ryan Gosling\\AppData\\Local\\Programs\\YandexMusic",
+      "color": "#FFCC00",
+      "process_name": "Яндекс Музыка.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "ade557fdd300",
+      "name": "Dota 2",
+      "path": "C:\\SteamLibrary\\steamapps\\common\\dota 2 beta\\game\\bin\\win64\\dota2.exe",
+      "args": "",
+      "working_dir": "",
+      "color": "#EF4444",
+      "process_name": "Dota2.exe",
+      "delay_after_sec": 0.0
+    },
+    {
+      "id": "201d1af9affc",
+      "name": "Steam",
+      "path": "D:\\steam\\steam.exe",
+      "args": "",
+      "working_dir": "D:\\steam",
+      "color": "#2A475E",
+      "process_name": "steam.exe",
+      "delay_after_sec": 0.0
+    }
+  ],
+  "profiles": [
+    {
+      "id": "7342fbd67f5d",
+      "name": "Старт дня",
+      "description": "Spotify, Discord и Telegram в один клик",
+      "color": "#1DB954",
+      "app_ids": [
+        "a7f6f0307825",
+        "20727ffc5a6c",
+        "2db05defe0ff",
+        "201d1af9affc"
+      ],
+      "delay_between_sec": 0.5,
+      "skip_if_running": true
+    },
+    {
+      "id": "85ca10b17994",
+      "name": "Дота моде",
+      "description": "",
+      "color": "#EF4444",
+      "app_ids": [
+        "a7f6f0307825",
+        "20727ffc5a6c",
+        "ade557fdd300"
+      ],
+      "delay_between_sec": 0.5,
+      "skip_if_running": true
+    }
+  ],
+  "selected_profile_id": "7342fbd67f5d",
+  "minimize_on_launch": true,
+  "recent_profile_ids": [
+    "7342fbd67f5d",
+    "85ca10b17994"
+  ]
+}
