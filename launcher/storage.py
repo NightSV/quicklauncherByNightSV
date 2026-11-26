@@ -5,53 +5,20 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Callable
 
-from .discovery import KNOWN_APPS, discover_known_apps
-from .models import AppEntry, LauncherConfig, Profile, new_id
+from .models import LauncherConfig
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config.json"
 
 
-def create_default_config(
-    discover_fn: Callable[[], list[AppEntry]] = discover_known_apps,
-) -> LauncherConfig:
-    """Build an initial configuration from installed popular applications."""
-    apps = discover_fn()
-    starter_names = {item.name.lower() for item in KNOWN_APPS if item.starter_bundle}
-    starter_ids = [app.id for app in apps if app.name.lower() in starter_names]
-
-    profiles: list[Profile] = []
-    if starter_ids:
-        profiles.append(
-            Profile(
-                id=new_id(),
-                name="Старт дня",
-                description="Spotify, Discord и Telegram в один клик",
-                color="#1DB954",
-                app_ids=starter_ids,
-                delay_between_sec=0.5,
-                skip_if_running=True,
-            )
-        )
-    else:
-        profiles.append(
-            Profile(
-                id=new_id(),
-                name="Мой набор",
-                description="Добавьте программы и запускайте их вместе",
-                color="#5865F2",
-                app_ids=[app.id for app in apps[:3]],
-                delay_between_sec=0.5,
-                skip_if_running=True,
-            )
-        )
-
+def create_default_config() -> LauncherConfig:
+    """Build a clean, empty initial configuration with no preset profiles."""
     return LauncherConfig(
-        apps=apps,
-        profiles=profiles,
-        selected_profile_id=profiles[0].id if profiles else None,
+        apps=[],
+        profiles=[],
+        selected_profile_id=None,
         minimize_on_launch=True,
+        recent_profile_ids=[],
     )
 
 

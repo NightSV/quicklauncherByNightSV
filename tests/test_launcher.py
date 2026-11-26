@@ -59,24 +59,25 @@ class StorageTest(unittest.TestCase):
     def test_save_load_and_recover_corrupt_config(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             cfg_path = Path(tmp) / "config.json"
-            sample_apps = [
-                AppEntry(id="s1", name="Spotify", path="C:\\Spotify.exe"),
-                AppEntry(id="d1", name="Discord", path="C:\\Discord.exe"),
-                AppEntry(id="t1", name="Telegram", path="C:\\Telegram.exe"),
-            ]
-            cfg = create_default_config(discover_fn=lambda: sample_apps)
-            self.assertEqual(len(cfg.profiles), 1)
-            self.assertEqual(cfg.profiles[0].name, "Старт дня")
-            self.assertEqual(cfg.profiles[0].app_ids, ["s1", "d1", "t1"])
+            cfg = create_default_config()
+            self.assertEqual(cfg.apps, [])
+            self.assertEqual(cfg.profiles, [])
+            self.assertIsNone(cfg.selected_profile_id)
+            self.assertTrue(cfg.minimize_on_launch)
+
+            cfg.apps.append(AppEntry(id="s1", name="Spotify", path="C:\\Spotify.exe"))
+            cfg.profiles.append(Profile(id="p1", name="Мой набор", app_ids=["s1"]))
+            cfg.selected_profile_id = "p1"
 
             save_config(cfg, cfg_path)
             reloaded = load_config(cfg_path)
-            self.assertEqual(len(reloaded.apps), 3)
-            self.assertEqual(reloaded.profiles[0].app_ids, ["s1", "d1", "t1"])
+            self.assertEqual(len(reloaded.apps), 1)
+            self.assertEqual(reloaded.profiles[0].app_ids, ["s1"])
 
             cfg_path.write_text("{broken json", encoding="utf-8")
             recovered = load_config(cfg_path)
             self.assertIsInstance(recovered, LauncherConfig)
+            self.assertEqual(recovered.profiles, [])
 
 
 class DiscoveryTest(unittest.TestCase):
@@ -214,7 +215,8 @@ class UISmokeTest(unittest.TestCase):
             app.update()
             self.assertFalse(bool(app.overrideredirect()))
             self.assertTrue(cfg_path.exists())
-            self.assertGreaterEqual(len(app.cfg.profiles), 1)
+            self.assertEqual(len(app.cfg.profiles), 0)
+            self.assertEqual(len(app.cfg.apps), 0)
 
             profile_dlg = ProfileEditorDialog(app, app.cfg.apps)
             profile_dlg.attributes("-alpha", 0.0)
@@ -254,7 +256,8 @@ class UISmokeTest(unittest.TestCase):
             self.assertEqual(app.state(), "normal")
 
             from launcher.runner import LaunchResult
-            dummy_res = LaunchResult(app=app.cfg.apps[0], status="launched", message="Запущено")
+            dummy_app = AppEntry(id="t1", name="TestApp", path="C:\\TestApp.exe")
+            dummy_res = LaunchResult(app=dummy_app, status="launched", message="Запущено")
             app._on_batch_done([dummy_res], "тестового набора")
             app.update()
             self.assertEqual(app.state(), "withdrawn")
